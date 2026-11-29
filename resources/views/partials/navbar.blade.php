@@ -19,7 +19,17 @@
         <li>
             <a href="{{ route('projects.index') }}" style="color: #fff; text-decoration: none;">Projects</a>
         </li>
+        <li>
+            <a href="{{ route('contact') }}" style="color: #fff; text-decoration: none;">Contact</a>
+        </li>
+
         @auth
+            @if(Auth::user()->role === 'admin')
+                <li>
+                    <a href="{{ route('admin.contacts.index') }}" style="color: #fff; text-decoration: none;">Messages</a>
+                </li>
+            @endif
+
             <li>
                 <span style="margin-right: 15px;">Halo, {{ Auth::user()->name }} ({{ strtoupper(Auth::user()->role) }})</span>
                 

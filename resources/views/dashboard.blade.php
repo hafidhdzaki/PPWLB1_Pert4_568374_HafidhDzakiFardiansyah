@@ -7,9 +7,14 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="grid grid-cols-1 {{ $isAdmin ? 'md:grid-cols-4' : 'md:grid-cols-2' }} gap-4 mb-6">
                 <x-stat-card label="Projects" :value="$totalProjects" />
                 <x-stat-card label="Categories" :value="$totalCategories" color="text-green-600" />
+
+                @if ($isAdmin)
+                    <x-stat-card label="Messages" :value="$totalMessages" color="text-blue-600" />
+                    <x-stat-card label="Unread Messages" :value="$unreadMessages" color="text-red-600" />
+                @endif
             </div>
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -43,9 +48,13 @@
                     @endif
 
                     @if ($isAdmin)
-                        <div class="mt-4">
+                        <div class="mt-4 flex flex-wrap gap-3">
                             <a href="{{ route('projects.create') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
                                 {{ __('+ Tambah Project') }}
+                            </a>
+
+                            <a href="{{ route('admin.contacts.index') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">
+                                {{ __('Lihat Pesan Masuk') }}
                             </a>
                         </div>
                     @endif

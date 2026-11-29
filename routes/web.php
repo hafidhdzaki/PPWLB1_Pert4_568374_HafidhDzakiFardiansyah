@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectGalleryController;
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +21,11 @@ Route::get('/education', function () {
     return view('education'); 
 })->name('education');
 
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
@@ -33,6 +40,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/projects/{project}/gallery', [ProjectGalleryController::class, 'store'])->name('projects.gallery.store');
     Route::put('/projects/{project}/gallery/{image}', [ProjectGalleryController::class, 'updateCaption'])->name('projects.gallery.updateCaption');
     Route::delete('/projects/{project}/gallery/{image}', [ProjectGalleryController::class, 'destroy'])->name('projects.gallery.destroy');
+
+    Route::get('/contacts', [ContactAdminController::class, 'index'])->name('admin.contacts.index');
+    Route::get('/contacts/{contact}', [ContactAdminController::class, 'show'])->name('admin.contacts.show');
 });
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
