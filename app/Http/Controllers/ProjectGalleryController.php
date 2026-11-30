@@ -25,6 +25,9 @@ class ProjectGalleryController extends Controller
             return back()->withErrors(['images' => 'Total gambar galeri untuk project ini melebihi batas maksimal 10 gambar.']);
         }
 
+        // 1. Tambahkan baris ini tepat di atas foreach:
+        $maxSortOrder = $project->images()->max('sort_order') ?? 0;
+
         foreach ($request->file('images') as $index => $file) {
             $path = $file->store('projects/gallery', 'public');
 
@@ -33,7 +36,8 @@ class ProjectGalleryController extends Controller
             $project->images()->create([
                 'image'      => $path,
                 'caption'    => $caption,
-                'sort_order' => $currentImageCount + $index + 1,
+                // 2. Ubah baris ini dari $currentImageCount menjadi $maxSortOrder:
+                'sort_order' => $maxSortOrder + $index + 1,
             ]);
         }
 

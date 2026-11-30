@@ -21,6 +21,11 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        $admin = User::firstOrNew(['email' => 'admin@example.com']);
+        $admin->name = 'Admin Portofolio';
+        $admin->password = Hash::make('password');
+        $admin->forceFill(['role' => 'admin'])->save();
+
         foreach (['Web Development', 'Mobile App', 'UI/UX Design'] as $name) {
             Category::create([
                 'name' => $name,

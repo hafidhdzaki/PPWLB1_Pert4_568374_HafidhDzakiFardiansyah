@@ -6,11 +6,32 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
+use App\Models\Project;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('home');
+    $featured = Cache::remember('portfolio.featured', 1800, fn () =>
+        Project::with('category')
+            ->where('status', 'published')
+            ->where('is_featured', true)
+            ->latest()
+            ->take(6)
+            ->get()
+            ->map(fn ($project) => [
+                'title'             => $project->title,
+                'slug'              => $project->slug,
+                'short_description' => $project->short_description,
+                'thumbnail'         => $project->thumbnail,
+                'category_name'     => $project->category?->name,
+                'project_date'      => $project->project_date?->format('d M Y'),
+                'is_featured'       => $project->is_featured,
+            ])
+            ->all()
+    );
+
+    return view('home', compact('featured'));
 })->name('home');
 
 Route::get('/about', function () {
@@ -31,6 +52,9 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'admin'])->group(function () {
+    Route::post('/dashboard/cache/clear', [DashboardController::class, 'clearCache'])
+        ->name('admin.cache.clear');
+
     Route::resource('projects', ProjectController::class)->except(['index', 'show']);
 
     Route::get('/trash', [ProjectController::class, 'trash'])->name('projects.trash');

@@ -8,9 +8,10 @@ use App\Models\Technology;
 
 class TechnologyController extends Controller
 {
-    public function index()
-    {
-        $technologies = Technology::withCount('projects')
+    public function index() {
+        $technologies = Technology::withCount([
+                'projects' => fn ($q) => $q->where('status', 'published'),
+            ])
             ->orderBy('name')
             ->get();
 

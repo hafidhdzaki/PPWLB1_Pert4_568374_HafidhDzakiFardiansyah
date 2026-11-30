@@ -26,8 +26,8 @@
             <select name="category" style="padding: 5px;">
                 <option value="">Semua Kategori</option>
                 @foreach($categories as $c)
-                    <option value="{{ $c->slug }}" {{ request('category') === $c->slug ? 'selected' : '' }}>
-                        {{ $c->name }}
+                    <option value="{{ $c['slug'] }}" {{ request('category') === $c['slug'] ? 'selected' : '' }}>
+                        {{ $c['name'] }}
                     </option>
                 @endforeach
             </select>
@@ -35,8 +35,8 @@
             <select name="technology" style="padding: 5px;">
                 <option value="">Semua Teknologi</option>
                 @foreach($technologies as $t)
-                    <option value="{{ $t->slug }}" {{ request('technology') === $t->slug ? 'selected' : '' }}>
-                        {{ $t->name }}
+                    <option value="{{ $t['slug'] }}" {{ request('technology') === $t['slug'] ? 'selected' : '' }}>
+                        {{ $t['name'] }}
                     </option>
                 @endforeach
             </select>

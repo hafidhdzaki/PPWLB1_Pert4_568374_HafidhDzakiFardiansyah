@@ -8,9 +8,10 @@ use App\Models\Category;
 
 class CategoryController extends Controller
 {
-    public function index()
-    {
-        $categories = Category::withCount('projects')
+    public function index() {
+        $categories = Category::withCount([
+                'projects' => fn ($q) => $q->where('status', 'published'),
+            ])
             ->orderBy('name')
             ->get();
 
