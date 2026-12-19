@@ -26,33 +26,24 @@ class DatabaseSeeder extends Seeder
         $admin->password = Hash::make('password');
         $admin->forceFill(['role' => 'admin'])->save();
 
+        $user = User::firstOrNew(['email' => 'user@example.com']);
+        $user->name = 'User Pengunjung';
+        $user->password = Hash::make('password123');
+        $user->forceFill(['role' => 'user'])->save();
+
         foreach (['Web Development', 'Mobile App', 'UI/UX Design'] as $name) {
-            Category::create([
-                'name' => $name,
-                'slug' => Str::slug($name),
-            ]);
+            Category::firstOrCreate(
+                ['slug' => Str::slug($name)],
+                ['name' => $name]
+            );
         }
 
         foreach (['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Tailwind CSS', 'Docker'] as $name) {
-            Technology::create([
-                'name' => $name,
-                'slug' => Str::slug($name),
-            ]);
+            Technology::firstOrCreate(
+                ['slug' => Str::slug($name)],
+                ['name' => $name]
+            );
         }
-
-        User::create([
-            'name'     => 'Admin Portofolio',
-            'email'    => 'admin@example.com',
-            'password' => Hash::make('password123'),
-            'role'     => 'admin',
-        ]);
-
-        User::create([
-            'name'     => 'User Pengunjung',
-            'email'    => 'user@example.com',
-            'password' => Hash::make('password123'),
-            'role'     => 'user',
-        ]);
 
         $this->call([
             ProjectTableSeeder::class,

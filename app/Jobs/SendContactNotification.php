@@ -20,8 +20,6 @@ class SendContactNotification implements ShouldQueue
 
     public function handle(): void
     {
-         throw new \Exception('Simulasi gagal');
-
         sleep(3);
 
         Log::info("Pesan baru dari {$this->contact->name}", [
