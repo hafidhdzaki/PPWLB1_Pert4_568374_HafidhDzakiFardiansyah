@@ -9,6 +9,7 @@ Aplikasi web **Portofolio Proyek** berbasis Laravel (Laravel Framework `13.31.0`
 - **Nama:** Hafidh Dzaki Fardiansyah
 - **NIM:** `25/568374/SV/27446`
 - **Program Studi:** D4 Teknologi Rekayasa Perangkat Lunak (TRPL), Sekolah Vokasi UGM
+- **Kelas Praktkum:** B1
 - **Branch Repository:** `pertemuan4`
 
 ## Deskripsi Domain & Field Khusus
@@ -304,4 +305,4 @@ erDiagram
 
 ## Video UAS
 
-- Link video: (diisi setelah rekaman diunggah)
+- Link video: https://drive.google.com/file/d/1KWKNsPeST78GmSNYVKlCns7Uq0l9VJmv/view?usp=sharing
